@@ -1,0 +1,59 @@
+﻿[
+  {
+    "id": "torch",
+    "name": "Explorer's Torch",
+    "type": "equipment",
+    "slot": "trinket",
+    "price": 6,
+    "bonuses": { "luck": 1 },
+    "description": "A reliable light source that keeps the darkness at bay."
+  },
+  {
+    "id": "rusty-key",
+    "name": "Rusty Key",
+    "type": "key",
+    "price": 0,
+    "description": "Opens an old iron door somewhere within the dungeon."
+  },
+  {
+    "id": "healing-herb",
+    "name": "Healing Herb",
+    "type": "consumable",
+    "price": 6,
+    "description": "Chew to restore a bit of vitality."
+  },
+  {
+    "id": "small-potion",
+    "name": "Small Potion",
+    "type": "consumable",
+    "price": 8,
+    "description": "A modest restorative brew favoured by cautious explorers."
+  },
+  {
+    "id": "iron-dagger",
+    "name": "Iron Dagger",
+    "type": "equipment",
+    "slot": "weapon",
+    "price": 12,
+    "bonuses": { "attack": 2 },
+    "description": "Simple but sharp. Adds a touch of bite to your attacks."
+  },
+  {
+    "id": "leather-armor",
+    "name": "Leather Armor",
+    "type": "equipment",
+    "slot": "armor",
+    "price": 15,
+    "bonuses": { "defense": 2 },
+    "description": "Toughened hide that softens incoming blows."
+  },
+  {
+    "id": "lucky-charm",
+    "name": "Lucky Charm",
+    "type": "equipment",
+    "slot": "trinket",
+    "price": 20,
+    "bonuses": { "luck": 2 },
+    "description": "A carved bone charm that seems to bend fate ever so slightly."
+  }
+]

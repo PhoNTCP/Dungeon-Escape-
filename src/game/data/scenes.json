@@ -1,0 +1,586 @@
+[
+  {
+    "id": "gloom-hall",
+    "title": "โถงมืดที่เต็มไปด้วยลมหายใจ",
+    "body": "เสียงกรีดกรายของลมเย็นร้องครางผ่านกำแพงหินที่ชื้น มีเพียงลมหายใจของคุณกับเงามืดที่กลืนกินทุกอย่าง หากไม่มีแสง ไข่แมงมุมที่แตกแล้วริมพื้นทำให้พื้นลื่นจนเหมือนมีบางอย่างจงใจล่อเหยื่อให้สะดุด.",
+    "choices": [
+      {
+        "id": "light-torch",
+        "label": "จุดคบเพลิงและกวาดสายตาดูกับดัก",
+        "conditions": [{ "kind": "hasItem", "itemId": "torch" }],
+        "effects": [
+          { "kind": "stat", "stat": "light", "delta": 2 },
+          { "kind": "stat", "stat": "fear", "delta": -1 },
+          {
+            "kind": "log",
+            "message": "คุณยกคบเพลิงขึ้นสูง เผยให้เห็นกับดักดาบปลายที่ค้างอยู่เหนือศีรษะ"
+          }
+        ]
+      },
+      {
+        "id": "feel-your-way",
+        "label": "คลำกำแพงแล้วค่อย ๆ เดินทะลุความมืด",
+        "randomTable": {
+          "dice": "d20",
+          "label": "ความเสี่ยงในความมืด",
+          "entries": [
+            {
+              "range": [1, 5],
+              "description": "สะดุดเหล็กหนาม",
+              "effects": [
+                { "kind": "stat", "stat": "hp", "delta": -3 },
+                { "kind": "stat", "stat": "fear", "delta": 2 },
+                { "kind": "stat", "stat": "light", "delta": -1 },
+                {
+                  "kind": "log",
+                  "message": "คุณเหยียบกับดักสปริง เศษเหล็กเฉียดแก้มและเลือดอุ่นไหลลงคาง"
+                },
+                { "kind": "goto", "sceneId": "shadow-fork" }
+              ]
+            },
+            {
+              "range": [6, 12],
+              "description": "เลี่ยงได้หวุดหวิด",
+              "effects": [
+                { "kind": "stat", "stat": "hp", "delta": -1 },
+                { "kind": "stat", "stat": "fear", "delta": 1 },
+                {
+                  "kind": "log",
+                  "message": "ฝุ่นผงร่วงหล่นจากเพดานเมื่อคุณดึงตัวเองหลบหอกที่พุ่งจากกำแพง"
+                },
+                { "kind": "goto", "sceneId": "shadow-fork" }
+              ]
+            },
+            {
+              "range": [13, 20],
+              "description": "ค้นพบช่องทางที่ปลอดภัย",
+              "effects": [
+                { "kind": "stat", "stat": "fear", "delta": -1 },
+                { "kind": "stat", "stat": "light", "delta": 1 },
+                {
+                  "kind": "log",
+                  "message": "คุณลูบเจอรอยขูดใหม่บนหินและเลือกไถลตามร่องรอยจนพ้นจุดสังหาร"
+                },
+                { "kind": "goto", "sceneId": "shadow-fork" }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "menu-access",
+        "label": "เปิดเมนูพัก (บันทึก / กลับหน้าหลัก)",
+        "effects": [
+          { "kind": "log", "message": "คุณหยุดหายใจลึก ๆ พร้อมเปิดเมนูเพื่อบันทึกหรือถอนตัว" },
+          { "kind": "goto", "sceneId": "respite-haven" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shadow-fork",
+    "title": "สี่แยกแห่งเงาทาบ",
+    "body": "แยกทางหินสามเส้นทางบีบไหล่คุณไว้ตรงกลาง เสียงหยดน้ำฟังเหมือนฝีเท้า และกลิ่นสนิมคละคลุ้งจนแสบคอ ทุกช่องทางซ่อนคำสาปที่ต่างกัน คุณต้องเลือกเร็วกว่าเงาที่กำลังกัดกินสติ.",
+    "choices": [
+      {
+        "id": "to-spikes",
+        "label": "เลี้ยวซ้ายสู่ทางเดินหอก",
+        "effects": [{ "kind": "goto", "sceneId": "spike-gallery" }]
+      },
+      {
+        "id": "to-well",
+        "label": "เดินไปยังเสียงน้ำที่กระซิบ",
+        "effects": [{ "kind": "goto", "sceneId": "poison-well" }]
+      },
+      {
+        "id": "to-whispers",
+        "label": "ยอมเผชิญกับห้องเสียงกระซิบ",
+        "effects": [{ "kind": "goto", "sceneId": "whispering-chamber" }]
+      },
+      {
+        "id": "to-merchant",
+        "label": "มุ่งไปยังแผงผ้าดำของพ่อค้า",
+        "effects": [{ "kind": "goto", "sceneId": "shrouded-merchant" }]
+      },
+      {
+        "id": "peek-false-exit",
+        "label": "ตรวจประตูโลหะที่ดูเหมือนทางออก",
+        "effects": [{ "kind": "goto", "sceneId": "false-exit" }]
+      },
+      {
+        "id": "menu-access",
+        "label": "เปิดเมนูพัก (บันทึก / กลับหน้าหลัก)",
+        "effects": [
+          { "kind": "log", "message": "คุณยืนชิดกำแพงเพื่อเปิดเมนูอย่างระวัง" },
+          { "kind": "goto", "sceneId": "respite-haven" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spike-gallery",
+    "title": "ห้องทางเดินหอกกระโจน",
+    "body": "พื้นหินเป็นร่อง ๆ คล้ายเลือดที่แห้งกรัง ขณะที่ผนังทั้งสองด้านซ่อนรูเล็ก ๆ ที่ปล่อยลมเย็น พื้นสั่นเบา ๆ เหมือนมีฟันเลื่อยเฝ้ารอให้คุณเหยียบผิดจังหวะ.",
+    "choices": [
+      {
+        "id": "dash-through",
+        "label": "สูดลมหายใจแล้วพุ่งตรงไป",
+        "randomTable": {
+          "dice": "d20",
+          "label": "หอกซัด",
+          "entries": [
+            {
+              "range": [1, 7],
+              "description": "โดนหอกเฉียดกระดูก",
+              "effects": [
+                { "kind": "stat", "stat": "hp", "delta": -4 },
+                { "kind": "stat", "stat": "fear", "delta": 2 },
+                {
+                  "kind": "log",
+                  "message": "หอกปลายแหลมแทงทะลุไหล่ คุณกัดฟันฉุดมันออกก่อนจะถูกดันเข้าต่อเนื่อง"
+                },
+                { "kind": "goto", "sceneId": "dead-end-fissure" }
+              ]
+            },
+            {
+              "range": [8, 14],
+              "description": "เฉียดผ่านได้ แต่เลือดซึม",
+              "effects": [
+                { "kind": "stat", "stat": "hp", "delta": -2 },
+                { "kind": "stat", "stat": "stamina", "delta": -1 },
+                { "kind": "stat", "stat": "fear", "delta": 1 },
+                { "kind": "goto", "sceneId": "shadow-fork" }
+              ]
+            },
+            {
+              "range": [15, 20],
+              "description": "ใช้เงาเลื้อยบังเซ็นเซอร์",
+              "effects": [
+                { "kind": "stat", "stat": "light", "delta": -1 },
+                { "kind": "stat", "stat": "fear", "delta": -1 },
+                {
+                  "kind": "log",
+                  "message": "คุณก้มตัวชิดพื้น ใช้ผ้าคลุมบดบังตัวรับแสงจนหอกไม่ทำงาน"
+                },
+                { "kind": "flagSet", "key": "secret-wall-revealed", "value": true },
+                { "kind": "goto", "sceneId": "hidden-wall" }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "probe-floor",
+        "label": "ใช้หอกซัดเบา ๆ เคาะพื้นทีละก้าว",
+        "conditions": [{ "kind": "statGte", "stat": "light", "value": 2 }],
+        "effects": [
+          { "kind": "stat", "stat": "stamina", "delta": -1 },
+          { "kind": "stat", "stat": "hunger", "delta": 1 },
+          {
+            "kind": "log",
+            "message": "คุณลากคบเพลิงไปกับพื้น ตรวจพบรอยต่อที่ใส่แผ่นสปริงจึงข้ามอย่างระมัดระวัง"
+          },
+          { "kind": "goto", "sceneId": "shadow-fork" }
+        ]
+      },
+      {
+        "id": "retreat",
+        "label": "ล่าถอยกลับสู่แยก",
+        "effects": [
+          { "kind": "stat", "stat": "fear", "delta": -1 },
+          { "kind": "goto", "sceneId": "shadow-fork" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "poison-well",
+    "title": "บ่อน้ำคร่ำครวญ",
+    "body": "บ่อน้ำสีมรกตส่งกลิ่นเหล็กและกำมะถัน ด้านบนมีโซ่กรังสนิมห้อยไว้กับกระบอกไม้ เสียงกระซิบในน้ำกล่าวคำเชื้อเชิญให้ดับกระหาย แต่บางครั้งฟองสีดำก็ลอยขึ้นผุด.",
+    "choices": [
+      {
+        "id": "drink",
+        "label": "ตักน้ำขึ้นมาดื่ม",
+        "randomTable": {
+          "dice": "d20",
+          "label": "รสของบ่อน้ำ",
+          "entries": [
+            {
+              "range": [1, 6],
+              "description": "น้ำขมจนเผาผิว",
+              "effects": [
+                { "kind": "stat", "stat": "hp", "delta": -3 },
+                { "kind": "stat", "stat": "hunger", "delta": -1 },
+                { "kind": "stat", "stat": "fear", "delta": 2 },
+                {
+                  "kind": "log",
+                  "message": "คอคุณร้อนผ่าว ก่อนภาพในหัวกระตุกเหมือนมีคนยึดจิตวิญญาณไว้"
+                }
+              ]
+            },
+            {
+              "range": [7, 14],
+              "description": "น้ำกร่อยแต่พอทน",
+              "effects": [
+                { "kind": "stat", "stat": "stamina", "delta": 1 },
+                { "kind": "stat", "stat": "hunger", "delta": -2 },
+                { "kind": "log", "message": "กระเพาะสงบลง แม้น้ำยังมีกลิ่นโลหะแต่คุณได้แรงคืน" }
+              ]
+            },
+            {
+              "range": [15, 20],
+              "description": "ได้ชิมหยดใสปานน้ำค้าง",
+              "effects": [
+                { "kind": "stat", "stat": "stamina", "delta": 2 },
+                { "kind": "stat", "stat": "fear", "delta": -2 },
+                { "kind": "stat", "stat": "light", "delta": 1 },
+                { "kind": "flagSet", "key": "blessing-water", "value": true },
+                {
+                  "kind": "log",
+                  "message": "คุณเห็นประกายแสงจางในน้ำและรู้สึกถึงเสียงสำเนียงโบราณที่คอยปกป้อง"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "harvest",
+        "label": "เก็บน้ำไว้ในภาชนะ",
+        "effects": [
+          { "kind": "stat", "stat": "hunger", "delta": -1 },
+          { "kind": "addItem", "itemId": "healing-herb" },
+          { "kind": "log", "message": "ตะไคร้น้ำเรืองแสงลอยติดมือ คุณเก็บมันไว้เพื่อกลบพิษ" }
+        ]
+      },
+      {
+        "id": "return",
+        "label": "กลับสู่แยก",
+        "effects": [{ "kind": "goto", "sceneId": "shadow-fork" }]
+      }
+    ]
+  },
+  {
+    "id": "shrouded-merchant",
+    "title": "ร้านค้าผ้าดำในเงามัว",
+    "body": "โครงคนสวมฮู้ดนั่งหลังโต๊ะไม้เสียงดังเอี๊ยด เขาจุดเทียนไขสองเล่มคั่นหน้าคุณ สินค้าถูกห่อด้วยผ้าไขระบบิ่นราวกับที่นี่ไม่อยากให้ใครเห็นแสงนานเกิน",
+    "choices": [
+      {
+        "id": "buy-torch",
+        "label": "ซื้อคบเพลิงใหม่ (6g)",
+        "conditions": [{ "kind": "statGte", "stat": "gold", "value": 6 }],
+        "effects": [
+          { "kind": "stat", "stat": "gold", "delta": -6 },
+          { "kind": "addItem", "itemId": "torch" },
+          { "kind": "stat", "stat": "light", "delta": 1 },
+          {
+            "kind": "log",
+            "message": "คุณแลกเหรียญแลกกับคบเพลิงที่ยังชุ่มไขมัน สว่างกว่าของเดิมหลายเท่า"
+          }
+        ]
+      },
+      {
+        "id": "buy-herb",
+        "label": "ซื้อสมุนไพรฟื้นแรง (6g)",
+        "conditions": [{ "kind": "statGte", "stat": "gold", "value": 6 }],
+        "effects": [
+          { "kind": "stat", "stat": "gold", "delta": -6 },
+          { "kind": "addItem", "itemId": "healing-herb" },
+          { "kind": "stat", "stat": "hunger", "delta": -2 }
+        ]
+      },
+      {
+        "id": "barter-key",
+        "label": "ขอซื้อกุญแจสนิม (15g)",
+        "conditions": [{ "kind": "statGte", "stat": "gold", "value": 15 }],
+        "effects": [
+          { "kind": "stat", "stat": "gold", "delta": -15 },
+          { "kind": "addItem", "itemId": "rusty-key" },
+          { "kind": "log", "message": "พ่อค้ายื่นกุญแจให้พร้อมเตือนว่ามันเปิดได้เพียงครั้งเดียว" }
+        ]
+      },
+      {
+        "id": "leave",
+        "label": "กลับสู่แยก",
+        "effects": [
+          { "kind": "stat", "stat": "fear", "delta": -1 },
+          { "kind": "goto", "sceneId": "shadow-fork" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dead-end-fissure",
+    "title": "รอยแยกทางตัน",
+    "body": "กำแพงยุบตัวและยืดออก พาคุณไปติดในช่องหินแคบจนต้องหายใจริน คุณต้องเบียดตัสวนทางเดิมกลับ พร้อมเสียแรงและเวลาไปเปล่า ๆ.",
+    "choices": [
+      {
+        "id": "squeeze-back",
+        "label": "คลานถอยกลับแม้บาดเจ็บ",
+        "effects": [
+          { "kind": "stat", "stat": "stamina", "delta": -2 },
+          { "kind": "stat", "stat": "hunger", "delta": 2 },
+          { "kind": "stat", "stat": "fear", "delta": 1 },
+          {
+            "kind": "log",
+            "message": "คุณรู้สึกถึงเล็บหินครูดหลังขณะคืบกลับ แสงเทียนมอดลงเกือบหมด"
+          },
+          { "kind": "goto", "sceneId": "shadow-fork" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "false-exit",
+    "title": "ประตูโลหะที่ฟังดูเหมือนอิสรภาพ",
+    "body": "ประตูเหล็กเจาะรูเล็กให้แสงด้านนอกลอดเข้ามาแค่พอให้หัวใจเต้นแรง แต่กลิ่นฝุ่นและเชื้อรากลับหนาขึ้น บานพับขึ้นสนิมจนมีผงแดงป่นเต็มพื้น.",
+    "choices": [
+      {
+        "id": "force-door",
+        "label": "ผลักประตูสุดแรง",
+        "randomTable": {
+          "dice": "d20",
+          "label": "โครงสร้างผุพัง",
+          "entries": [
+            {
+              "range": [1, 9],
+              "description": "เพดานถล่ม",
+              "effects": [
+                { "kind": "stat", "stat": "hp", "delta": -3 },
+                { "kind": "stat", "stat": "fear", "delta": 2 },
+                { "kind": "stat", "stat": "light", "delta": -1 },
+                {
+                  "kind": "log",
+                  "message": "ก้อนหินตกกระแทกหลัง คุณหนีรอดออกมาได้แต่เลือดกำเดาไหลอาบคาง"
+                },
+                { "kind": "flagSet", "key": "false-exit-collapsed", "value": true },
+                { "kind": "goto", "sceneId": "shadow-fork" }
+              ]
+            },
+            {
+              "range": [10, 20],
+              "description": "พบโพรงแคบ",
+              "effects": [
+                { "kind": "stat", "stat": "stamina", "delta": -1 },
+                { "kind": "stat", "stat": "fear", "delta": 1 },
+                { "kind": "goto", "sceneId": "hidden-wall" }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "mark-door",
+        "label": "ขีดสัญลักษณ์เตือนคนอื่น",
+        "effects": [
+          { "kind": "flagSet", "key": "false-exit-marked", "value": true },
+          { "kind": "stat", "stat": "fear", "delta": -1 },
+          { "kind": "goto", "sceneId": "shadow-fork" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hidden-wall",
+    "title": "กำแพงลมหายใจ",
+    "body": "ผนังด้านหนึ่งหายใจ เหมือนศิลาที่มีหัวใจเต้นช้า ๆ ช่องลับเล็ก ๆ โผล่ขึ้นเมื่อคุณวางมือที่เย็นเฉียบลงบนลำแสง.",
+    "choices": [
+      {
+        "id": "press-runes",
+        "label": "กดอักขระเรืองแสง",
+        "conditions": [{ "kind": "flagIs", "key": "secret-wall-revealed", "value": true }],
+        "effects": [
+          { "kind": "stat", "stat": "light", "delta": -1 },
+          { "kind": "flagSet", "key": "vault-door-open", "value": true },
+          {
+            "kind": "log",
+            "message": "ผนังแยกออก เผยบันไดหินลงลึกพร้อมกลิ่นทองคำที่ซุกซ่อน"
+          },
+          { "kind": "goto", "sceneId": "treasure-sanctum" }
+        ]
+      },
+      {
+        "id": "follow-draft",
+        "label": "ตามลมเย็นไปอีกฝั่ง",
+        "effects": [
+          { "kind": "stat", "stat": "light", "delta": -1 },
+          { "kind": "stat", "stat": "fear", "delta": 1 },
+          { "kind": "goto", "sceneId": "whispering-chamber" }
+        ]
+      },
+      {
+        "id": "back-track",
+        "label": "ย้อนกลับ",
+        "effects": [{ "kind": "goto", "sceneId": "shadow-fork" }]
+      }
+    ]
+  },
+  {
+    "id": "treasure-sanctum",
+    "title": "ห้องสมบัติแห่งเชือกมืด",
+    "body": "ชั้นล่างเปิดสู่โถงที่เต็มไปด้วยทองคำและหน้ากากหินแขวนอยู่จากเพดาน ทุกก้าวมีเสียงกระซิบขอให้คุณอยู่นานขึ้น ทองคำตรงกลางโอบล้อมหีบเหล็กสนิม.",
+    "choices": [
+      {
+        "id": "claim-treasure",
+        "label": "ไขหีบด้วยกุญแจสนิม",
+        "conditions": [
+          { "kind": "hasItem", "itemId": "rusty-key" },
+          { "kind": "flagIs", "key": "vault-door-open", "value": true }
+        ],
+        "effects": [
+          { "kind": "removeItem", "itemId": "rusty-key" },
+          { "kind": "stat", "stat": "gold", "delta": 40 },
+          {
+            "kind": "log",
+            "message": "แสงสีทองสาดอาบใบหน้า ขณะที่เครื่องรางเก่าแก่รับคุณเป็นเจ้านาย"
+          },
+          { "kind": "endGame", "endingId": "treasure-ascendant" }
+        ]
+      },
+      {
+        "id": "resist-call",
+        "label": "ไม่แตะต้องและถอยออก",
+        "effects": [
+          { "kind": "stat", "stat": "fear", "delta": -2 },
+          { "kind": "goto", "sceneId": "shadow-fork" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "whispering-chamber",
+    "title": "ห้องเสียงแปลก",
+    "body": "ความมืดที่นี่หนาจนเสียงหัวใจกลายเป็นเอคโค่ เสียงกระซิบหลายสำเนียงเรียกชื่อคุณ บ้างสัญญาที่พักพิง บ้างขู่ต้อนจนคุณเกือบลืมหายใจ.",
+    "choices": [
+      {
+        "id": "answer-voices",
+        "label": "ตอบรับเสียงที่เรียก",
+        "randomTable": {
+          "dice": "d20",
+          "label": "คำตอบจากเงา",
+          "entries": [
+            {
+              "range": [1, 6],
+              "description": "เสียงจริงคือกับดัก",
+              "effects": [
+                { "kind": "stat", "stat": "fear", "delta": 3 },
+                { "kind": "stat", "stat": "light", "delta": -1 },
+                { "kind": "goto", "sceneId": "eternal-vault" }
+              ]
+            },
+            {
+              "range": [7, 15],
+              "description": "เสียงหัวเราะก้อง",
+              "effects": [
+                { "kind": "stat", "stat": "fear", "delta": 1 },
+                { "kind": "stat", "stat": "stamina", "delta": -1 },
+                {
+                  "kind": "log",
+                  "message": "กำแพงตอบกลับด้วยเสียงหัวเราะ คุณได้สติกลับมานิดหน่อย"
+                }
+              ]
+            },
+            {
+              "range": [16, 20],
+              "description": "พบเส้นทางแสง",
+              "effects": [
+                { "kind": "stat", "stat": "fear", "delta": -2 },
+                { "kind": "stat", "stat": "light", "delta": 2 },
+                { "kind": "flagSet", "key": "true-exit-seen", "value": true },
+                { "kind": "goto", "sceneId": "true-exit" }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "cover-ears",
+        "label": "ปิดหูแล้วสวดภาวนา",
+        "effects": [
+          { "kind": "stat", "stat": "fear", "delta": -1 },
+          { "kind": "goto", "sceneId": "shadow-fork" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "true-exit",
+    "title": "บันไดสู่ลมหายใจจริง",
+    "body": "รอยแตกในกำแพงพาคุณขึ้นบันไดชัน แสงจันทร์สาดเข้ามาจากปลายทาง เห็นผืนป่าที่เหมือนจะโอบรับคุณแต่ยังมีเสียงลมใต้ดินไล่ตามขึ้นมา.",
+    "choices": [
+      {
+        "id": "escape-now",
+        "label": "พุ่งออกสู่ผืนดิน",
+        "conditions": [{ "kind": "flagIs", "key": "true-exit-seen", "value": true }],
+        "effects": [
+          { "kind": "stat", "stat": "fear", "delta": -3 },
+          { "kind": "stat", "stat": "hunger", "delta": 3 },
+          {
+            "kind": "log",
+            "message": "คุณทะลุพงหนามออกมาสู่แสงเดือน ทิ้งเสียงกระซิบไว้เบื้องหลัง"
+          },
+          { "kind": "endGame", "endingId": "escape-normal" }
+        ]
+      },
+      {
+        "id": "return-below",
+        "label": "ยังไม่พร้อม ก้มกลับไป",
+        "effects": [
+          { "kind": "stat", "stat": "fear", "delta": 1 },
+          { "kind": "goto", "sceneId": "shadow-fork" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eternal-vault",
+    "title": "ห้องลับนิรันดร์",
+    "body": "หินปิดลงอย่างเงียบสงัดและความมืดกลายเป็นกำแพงหนา ไม่มีเสียงนอกจากหัวใจคุณที่ค่อย ๆ เบาบาง เสียงกระซิบยิ้มเยาะก่อนบอกให้คุณยอมจำนน",
+    "choices": [
+      {
+        "id": "accept-fate",
+        "label": "กรีดร้องครั้งสุดท้าย",
+        "effects": [
+          { "kind": "stat", "stat": "fear", "delta": 5 },
+          {
+            "kind": "log",
+            "message": "เสียงกรีดร้องสะท้อนกลับมาเป็นเสียงตนเอง คุณรู้ว่าที่นี่จะไม่ปล่อยคุณไป"
+          },
+          { "kind": "endGame", "endingId": "eternal-prison" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "respite-haven",
+    "title": "มุมพักพิงชั่วคราว",
+    "body": "คุณหาเวิ้งหินเล็ก ๆ ที่ไม่มีกับดักเพื่อจุดคบเพลิงและจัดสัมภาระ เสียงดังก้องยังอยู่ไกล แต่คุณรู้ว่าเวลาไม่มากนัก ใช้ช่วงนี้จัดการการบันทึกหรือเตรียมถอนตัว.",
+    "choices": [
+      {
+        "id": "review-journal",
+        "label": "จดบันทึก (เปิดเมนู Save)",
+        "effects": [
+          {
+            "kind": "log",
+            "message": "คุณหยิบสมุดบันทึก ชี้ไปที่ปุ่ม Save บนหน้าจอและเขียนเรื่องราวอย่างรวดเร็ว"
+          }
+        ]
+      },
+      {
+        "id": "return-adventure",
+        "label": "กลับสู่เส้นทางเดิม",
+        "effects": [{ "kind": "goto", "sceneId": "shadow-fork" }]
+      },
+      {
+        "id": "main-menu",
+        "label": "ตัดสินใจถอนตัว (กลับหน้าหลัก)",
+        "effects": [
+          {
+            "kind": "log",
+            "message": "คุณพึมพำว่าจะกลับออกไปที่ Main Menu เมื่อพร้อม และเตรียมใจรับผลลัพธ์"
+          }
+        ]
+      }
+    ]
+  }
+]

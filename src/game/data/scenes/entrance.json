@@ -1,0 +1,38 @@
+{
+  "id": "entrance",
+  "title": "Forgotten Dungeon Entrance",
+  "body": "Cold air seeps from the stone archway. Your torch sputters, but its glow reveals carved warnings to trespassers.",
+  "choices": [
+    {
+      "id": "enter-crossroads",
+      "label": "Light the torch and descend",
+      "description": "Lose 1 stamina but learn what lurks below.",
+      "effects": [
+        { "kind": "stat", "stat": "stamina", "delta": -1 },
+        {
+          "kind": "log",
+          "message": "You tighten your grip and descend into the heart of the dungeon."
+        },
+        { "kind": "goto", "sceneId": "crossroads" }
+      ]
+    },
+    {
+      "id": "scavenge-crate",
+      "label": "Rummage through the abandoned supply crate",
+      "description": "Maybe there is something useful left behind.",
+      "effects": [
+        { "kind": "addItem", "itemId": "healing-herb" },
+        { "kind": "log", "message": "You pocket a fragrant healing herb for emergencies." }
+      ]
+    },
+    {
+      "id": "withdraw",
+      "label": "Retreat while you still can",
+      "description": "End the expedition early.",
+      "effects": [
+        { "kind": "log", "message": "Prudence wins today - you retreat to fight another time." },
+        { "kind": "endGame", "endingId": "retreated" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "treasure-chamber",
+  "title": "Heart of the Vault",
+  "body": "Bioluminescent moss illuminates an ancient relic resting atop a stone pedestal. The chamber hums with dormant power.",
+  "choices": [
+    {
+      "id": "claim-relic",
+      "label": "Claim the relic",
+      "description": "Gain wealth but risk the unknown.",
+      "effects": [
+        { "kind": "stat", "stat": "gold", "delta": 50 },
+        { "kind": "log", "message": "The relic pulses as it bonds to your touch. Riches await." },
+        { "kind": "endGame", "endingId": "relic-claimed" }
+      ]
+    },
+    {
+      "id": "analyze",
+      "label": "Study the relic for hidden secrets",
+      "effects": [
+        { "kind": "stat", "stat": "luck", "delta": 1 },
+        { "kind": "log", "message": "You trace ancient runes and feel fortune swell within you." },
+        { "kind": "flagSet", "key": "relic-studied", "value": true }
+      ]
+    },
+    {
+      "id": "leave-relic",
+      "label": "Leave it undisturbed and exit quietly",
+      "effects": [
+        { "kind": "log", "message": "Respect for the old magic keeps you safe as you slip away." },
+        { "kind": "endGame", "endingId": "left-untouched" }
+      ]
+    }
+  ]
+}

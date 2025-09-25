@@ -1,0 +1,39 @@
+{
+  "id": "trap-room",
+  "title": "Collapsed Trap Room",
+  "body": "Stalactites have shattered across the floor. A pressure plate clicks underfoot before you freeze in place.",
+  "choices": [
+    {
+      "id": "disarm",
+      "label": "Carefully disarm the mechanism",
+      "description": "Steady hands might save you.",
+      "effects": [
+        { "kind": "stat", "stat": "luck", "delta": 1 },
+        { "kind": "log", "message": "You jam the gears with debris and the clicking stops." }
+      ]
+    },
+    {
+      "id": "use-herb",
+      "label": "Use the healing herb",
+      "description": "Restore a bit of health.",
+      "conditions": [{ "kind": "hasItem", "itemId": "healing-herb" }],
+      "effects": [
+        { "kind": "stat", "stat": "hp", "delta": 3 },
+        { "kind": "removeItem", "itemId": "healing-herb" },
+        { "kind": "log", "message": "The herb's warmth flows through your veins." }
+      ]
+    },
+    {
+      "id": "squeeze-passage",
+      "label": "Squeeze through the crumbled passage",
+      "effects": [
+        { "kind": "stat", "stat": "stamina", "delta": -1 },
+        {
+          "kind": "log",
+          "message": "You grit your teeth and force your way into a hidden corridor."
+        },
+        { "kind": "goto", "sceneId": "goblin-ambush" }
+      ]
+    }
+  ]
+}

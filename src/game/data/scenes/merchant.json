@@ -1,0 +1,64 @@
+﻿{
+  "id": "merchant",
+  "title": "Travelling Merchant",
+  "body": "A jovial merchant has set up a makeshift stall among the rubble. Trinkets dangle from the awning, and the scent of spiced tea fills the air.",
+  "choices": [
+    {
+      "id": "buy-potion",
+      "label": "Buy a Small Potion",
+      "description": "Restore your reserves with a reliable brew.",
+      "conditions": [
+        { "kind": "statGte", "stat": "gold", "value": 8 },
+        { "kind": "flagIs", "key": "shopVisited", "value": false }
+      ],
+      "effects": [
+        { "kind": "stat", "stat": "gold", "delta": -8 },
+        { "kind": "addItem", "itemId": "small-potion" },
+        { "kind": "log", "message": "You purchase a small potion, its glass warm to the touch." }
+      ]
+    },
+    {
+      "id": "buy-armor",
+      "label": "Buy Leather Armor",
+      "description": "Sturdy hide to blunt errant claws.",
+      "conditions": [
+        { "kind": "statGte", "stat": "gold", "value": 15 },
+        { "kind": "flagIs", "key": "shopVisited", "value": false }
+      ],
+      "effects": [
+        { "kind": "stat", "stat": "gold", "delta": -15 },
+        { "kind": "addItem", "itemId": "leather-armor" },
+        { "kind": "log", "message": "You trade coins for leather armor stitched with care." }
+      ]
+    },
+    {
+      "id": "sell-charm",
+      "label": "Sell Lucky Charm",
+      "description": "Part with luck in exchange for coin.",
+      "conditions": [
+        { "kind": "hasItem", "itemId": "lucky-charm" },
+        { "kind": "flagIs", "key": "shopVisited", "value": false }
+      ],
+      "effects": [
+        { "kind": "stat", "stat": "gold", "delta": 12 },
+        { "kind": "removeItem", "itemId": "lucky-charm" },
+        {
+          "kind": "log",
+          "message": "The merchant grins, delighted to take the charm off your hands."
+        }
+      ]
+    },
+    {
+      "id": "leave-merchant",
+      "label": "Thank the merchant and leave",
+      "effects": [
+        { "kind": "flagSet", "key": "shopVisited", "value": true },
+        { "kind": "goto", "sceneId": "crossroads" },
+        {
+          "kind": "log",
+          "message": "The merchant waves as you depart, promising fresh stock next season."
+        }
+      ]
+    }
+  ]
+}

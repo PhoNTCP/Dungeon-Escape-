@@ -1,0 +1,42 @@
+{
+  "id": "mystic-pond",
+  "title": "Mystic Subterranean Pond",
+  "body": "A mirror still pond glows with a faint azure light. Ripples dance across the water even when it lies untouched.",
+  "choices": [
+    {
+      "id": "drink",
+      "label": "Sip the glowing water",
+      "effects": [
+        { "kind": "stat", "stat": "luck", "delta": 1 },
+        { "kind": "log", "message": "The cool water sharpens your senses." },
+        { "kind": "flagSet", "key": "pond-drink", "value": true }
+      ]
+    },
+    {
+      "id": "meditate",
+      "label": "Meditate by the pond",
+      "effects": [
+        { "kind": "stat", "stat": "stamina", "delta": 2 },
+        { "kind": "log", "message": "You breathe in rhythm with the ripples and feel restored." }
+      ]
+    },
+    {
+      "id": "follow-current",
+      "label": "Follow the hidden current",
+      "description": "Requires luck 6 or higher.",
+      "conditions": [{ "kind": "statGte", "stat": "luck", "value": 6 }],
+      "effects": [
+        {
+          "kind": "log",
+          "message": "Trusting your instincts, you follow a narrow stream toward an ancient vault."
+        },
+        { "kind": "goto", "sceneId": "treasure-chamber" }
+      ]
+    },
+    {
+      "id": "return-crossroads",
+      "label": "Return to the crossroads",
+      "effects": [{ "kind": "goto", "sceneId": "crossroads" }]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "goblin-ambush",
+  "title": "Goblin Ambush Site",
+  "body": "Charred torches stick out of the walls. You sense unseen eyes watching from the shadows.",
+  "choices": [
+    {
+      "id": "parley",
+      "label": "Call out to the hidden goblins",
+      "description": "Maybe words can avoid blades.",
+      "randomTable": {
+        "dice": "d20",
+        "entries": [
+          {
+            "range": [1, 5],
+            "effects": [
+              { "kind": "stat", "stat": "hp", "delta": -3 },
+              {
+                "kind": "log",
+                "message": "A goblin arrow finds your shoulder before they scatter."
+              }
+            ],
+            "description": "An arrow flies from the dark."
+          },
+          {
+            "range": [6, 12],
+            "effects": [
+              {
+                "kind": "log",
+                "message": "Grunts echo back but the goblins refuse to show themselves."
+              }
+            ],
+            "description": "Uneasy silence."
+          },
+          {
+            "range": [13, 17],
+            "effects": [
+              { "kind": "stat", "stat": "gold", "delta": 10 },
+              {
+                "kind": "log",
+                "message": "The goblins accept a trade, tossing a small pouch of coins."
+              }
+            ],
+            "description": "A wary trade."
+          },
+          {
+            "range": [18, 20],
+            "effects": [
+              { "kind": "addItem", "itemId": "lucky-charm" },
+              {
+                "kind": "log",
+                "message": "Impressed by your bravery, a goblin leader gifts you a lucky charm."
+              }
+            ],
+            "description": "Respect from the shadows."
+          }
+        ]
+      }
+    },
+    {
+      "id": "charge",
+      "label": "Charge the hiding spots",
+      "description": "Rush them before they act.",
+      "effects": [
+        { "kind": "stat", "stat": "stamina", "delta": -2 },
+        {
+          "kind": "log",
+          "message": "You scatter the goblins and sprint into a twisting corridor."
+        },
+        { "kind": "goto", "sceneId": "treasure-chamber" }
+      ]
+    },
+    {
+      "id": "fallback",
+      "label": "Retreat to the safer passage",
+      "effects": [{ "kind": "goto", "sceneId": "crossroads" }]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+﻿{
+  "id": "crossroads",
+  "title": "Underground Crossroads",
+  "body": "The passage splits in several directions. Rusted chains sway from the ceiling while damp earth overwhelms your senses.",
+  "choices": [
+    {
+      "id": "left-to-trap",
+      "label": "Take the narrow stairwell",
+      "description": "Looks unstable, but it might lead deeper.",
+      "effects": [
+        { "kind": "stat", "stat": "hp", "delta": -2 },
+        {
+          "kind": "log",
+          "message": "Loose stones tumble and bruise your shins as you squeeze through."
+        },
+        { "kind": "goto", "sceneId": "trap-room" }
+      ]
+    },
+    {
+      "id": "search-alcove",
+      "label": "Inspect the alcove",
+      "description": "Something glints within the dust.",
+      "effects": [
+        { "kind": "addItem", "itemId": "rusty-key" },
+        {
+          "kind": "log",
+          "message": "You retrieve a rusty key and brush away the lingering cobwebs."
+        }
+      ]
+    },
+    {
+      "id": "unlock-door",
+      "label": "Unlock the iron door",
+      "description": "Requires the rusty key.",
+      "conditions": [{ "kind": "hasItem", "itemId": "rusty-key" }],
+      "effects": [
+        {
+          "kind": "log",
+          "message": "The rusty key grinds against the metal before the lock yields."
+        },
+        { "kind": "goto", "sceneId": "treasure-chamber" }
+      ]
+    },
+    {
+      "id": "follow-drip",
+      "label": "Follow the dripping water",
+      "description": "The sound of dripping echoes from a narrow tunnel.",
+      "effects": [
+        {
+          "kind": "log",
+          "message": "You follow the rhythmic dripping toward a shimmering chamber."
+        },
+        { "kind": "goto", "sceneId": "mystic-pond" }
+      ]
+    },
+    {
+      "id": "visit-merchant",
+      "label": "Visit the travelling merchant",
+      "description": "Trade supplies while the stall is open.",
+      "conditions": [{ "kind": "flagIs", "key": "shopVisited", "value": false }],
+      "effects": [
+        {
+          "kind": "log",
+          "message": "You follow the scent of spiced tea to a canvas-draped stall."
+        },
+        { "kind": "goto", "sceneId": "merchant" }
+      ]
+    },
+    {
+      "id": "return-entrance",
+      "label": "Head back to the entrance",
+      "effects": [{ "kind": "goto", "sceneId": "entrance" }]
+    }
+  ]
+}
